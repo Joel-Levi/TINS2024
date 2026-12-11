@@ -98,23 +98,16 @@ var level3 = {
 	'tickets': [true,false,false,true,false,false,true,true,false,false,true,false,false,true,false]
 }
 
-
 var game = preload("res://scenes/game.tscn")
 @onready var controls = $Control
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
 
 func enableControls():
 	controls.process_mode = Node.PROCESS_MODE_ALWAYS
+
 @onready var l1 = $"Control/VBoxContainer/Level 1"
 @onready var l2 = $"Control/VBoxContainer/Level 2"
 @onready var l3 = $"Control/VBoxContainer/Level 3"
+
 func won(level):
 	if level == 1:
 		l1.text = l1.text + ' (COMPLETED)'

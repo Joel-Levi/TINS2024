@@ -1,7 +1,5 @@
 extends Node
 
-signal activated
-
 var active = false
 var speed = 0
 var done = false
@@ -35,9 +33,6 @@ var moving = false
 
 var foods = []
 
-func get_done():
-	return done
-
 func create_food():
 	var food = food1.instantiate()
 	floor.add_child(food)
@@ -52,6 +47,7 @@ func create_air():
 func next_table(offset):
 	if tables.size() == currentTable + 2:
 		done = true
+		MessageBus.catering_done.emit()
 		return 
 	if tables[currentTable+offset][0]:
 		create_food()
@@ -64,10 +60,13 @@ func next_table(offset):
 		create_air()
 
 func _ready():
+	MessageBus.activate_game.connect(toggle_game)
+	MessageBus.speed_changed.connect(_on_driver_speed_changed)
+	
 	table_positions = [l1,r1,l2,r2,l3,r3,l4,r4]
 	
-	var game = get_parent()
-	tables = game.get_level().catering
+	var g = get_parent()
+	tables = g.get_level().catering
 	
 	for n in 3:
 		if tables[n][0]:
@@ -163,15 +162,15 @@ func _process(delta):
 	for food in foods:
 		food.position = table_positions[index].position
 		index+=1
-		
-	
 
-func enable_game(n):
-	active = n == 'catering'
+
+func toggle_game(n):
+	active = n == MessageBus.GAMES.CATERING
 	if active: 
 		audio.play()
 		debug_label.add_theme_color_override("font_color", Color(1.0,0.0,0.0,1.0))
-		activated.emit(self.position)
+
+		MessageBus.move_frame.emit(self.position)
 	else:
 		audio.stop()
 		debug_label.add_theme_color_override("font_color", Color(1.0,1.0,1.0,1.0))

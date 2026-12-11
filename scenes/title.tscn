@@ -1,25 +1,25 @@
-[gd_scene load_steps=5 format=3 uid="uid://baf55xhxwxpoa"]
+[gd_scene format=3 uid="uid://baf55xhxwxpoa"]
 
 [ext_resource type="Texture2D" uid="uid://cqt60qw15mxfu" path="res://assets/title/SB POV.png" id="1_3m208"]
-[ext_resource type="Script" path="res://scripts/title.gd" id="1_f88xe"]
+[ext_resource type="Script" uid="uid://blngeuyo6favc" path="res://scripts/title.gd" id="1_f88xe"]
 [ext_resource type="Texture2D" uid="uid://oytkx0gwxkgf" path="res://assets/Frame.png" id="2_fv74e"]
 [ext_resource type="AudioStream" uid="uid://besiawes1axq4" path="res://assets/Piano 1.mp3" id="4_h2yac"]
 
-[node name="Title" type="Node2D"]
+[node name="Title" type="Node2D" unique_id=712860370]
 script = ExtResource("1_f88xe")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=83188468]
 layout_mode = 3
 anchors_preset = 0
 
-[node name="TextureRect" type="TextureRect" parent="Control"]
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1742818612]
 layout_mode = 0
 offset_right = 1024.0
 offset_bottom = 1024.0
 texture = ExtResource("1_3m208")
 expand_mode = 2
 
-[node name="Label" type="Label" parent="Control"]
+[node name="Label" type="Label" parent="Control" unique_id=2053495294]
 layout_mode = 0
 offset_left = 299.0
 offset_top = 206.0
@@ -31,14 +31,14 @@ text = "SYMPHONIE
 DU TRAIN"
 horizontal_alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="Control"]
+[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=2000908717]
 custom_minimum_size = Vector2(1024, 1024)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_fv74e")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1738267659]
 layout_mode = 0
 offset_left = 174.0
 offset_top = 638.0
@@ -46,26 +46,26 @@ offset_right = 517.0
 offset_bottom = 1305.0
 scale = Vector2(2, 2)
 
-[node name="Level 1" type="Button" parent="Control/VBoxContainer"]
+[node name="Level 1" type="Button" parent="Control/VBoxContainer" unique_id=1313467572]
 layout_mode = 2
 text = "LEVEL 1: AVIGNON -> TOULOUSE"
 alignment = 0
 
-[node name="Level 2" type="Button" parent="Control/VBoxContainer"]
+[node name="Level 2" type="Button" parent="Control/VBoxContainer" unique_id=282603963]
 layout_mode = 2
 text = "LEVEL 2: LYON -> PARIS"
 alignment = 0
 
-[node name="Level 3" type="Button" parent="Control/VBoxContainer"]
+[node name="Level 3" type="Button" parent="Control/VBoxContainer" unique_id=1017205482]
 layout_mode = 2
 text = "LEVEL 3: LILLE -> MARSEILLE"
 alignment = 0
 
-[node name="Label" type="Label" parent="Control/VBoxContainer"]
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1507520206]
 layout_mode = 2
 text = "MADE BY BLZR & BAUKETOP"
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1373888966]
 stream = ExtResource("4_h2yac")
 autoplay = true
 

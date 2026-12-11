@@ -1,8 +1,5 @@
 extends Node
 
-signal speed_changed(newValue)
-signal game_over
-signal activated
 signal trip_done
 
 @onready var train = $Train
@@ -27,6 +24,8 @@ var speed_mod = 1
 @onready var target_label = $TargetSpeed
 
 func _ready():
+	MessageBus.activate_game.connect(toggle_game)
+	
 	var game = get_parent()
 	target_speeds = game.get_level().target_speeds
 	
@@ -34,7 +33,6 @@ func _ready():
 	target_speeds.pop_front()
 	target_label.text = str(current_target_speed)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if done:
 		return
@@ -63,7 +61,7 @@ func _process(delta):
 		target_label.add_theme_color_override("font_color", Color(0.0,1.0,0.0,1.0))
 	
 	if invalid_timer > invalid_timer_limit:
-		game_over.emit()
+		MessageBus.game_over.emit('You failed to match the target speed')
 	
 	if !active: 
 		return
@@ -89,7 +87,7 @@ func _process(delta):
 		current_speed = clamp(0, current_speed, 100)
 	
 	#if current_speed % 10:
-	speed_changed.emit(current_speed)
+	MessageBus.speed_changed.emit(current_speed)
 	
 	if current_speed == 0:
 		train.stop()
@@ -98,7 +96,7 @@ func _process(delta):
 		
 	train.pitch_scale = remap(float(current_speed),0.0,100.0,1.0,2.0)
 
-func enable_game(n):
-	active = n == 'driver'
-	if active: 
-		activated.emit(self.position)
+func toggle_game(n):
+	active = n == MessageBus.GAMES.DRIVER
+	if active:
+		MessageBus.move_frame.emit(self.position)

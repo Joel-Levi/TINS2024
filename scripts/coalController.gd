@@ -11,13 +11,16 @@ var shovelPos = 0
 var total = 25
 var current_burn_time = 0
 
-signal game_over
-signal activated
 @onready var warning = $warning
 @onready var character = $AnimatedSprite2D
 @onready var bg_cloud = $Control/Clouds
 @onready var fire = $Fire
 @onready var bg_bush = $Control/Bushes
+
+func _ready() -> void:
+	MessageBus.activate_game.connect(toggle_game)
+	MessageBus.speed_changed.connect(_on_driver_speed_changed)
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	warning.visible = total < 20
@@ -41,7 +44,7 @@ func _process(delta):
 	if total <= 0:
 		current_grace += delta
 		if current_grace > grace:
-			game_over.emit()
+			MessageBus.game_over.emit('You ran out of coal')
 	else:
 		current_grace = 0
 	
@@ -67,10 +70,10 @@ func _process(delta):
 	if fire.animation != 'big' && total > 40:
 		fire.play('big')
 
-func enable_game(n):
-	active = n == 'coal'
+func toggle_game(n):
+	active = n == MessageBus.GAMES.COAL
 	if active: 
-		activated.emit(self.position)
+		MessageBus.move_frame.emit(self.position)
 
 func _on_driver_speed_changed(newValue):
 	speed = newValue

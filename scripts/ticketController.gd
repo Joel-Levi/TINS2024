@@ -8,9 +8,6 @@ var ticketScene = preload("res://scenes/ticket.tscn")
 
 @onready var date = $date
 
-signal game_over
-signal activated
-
 var lives = 3
 
 var active = false
@@ -30,6 +27,8 @@ var handTime = .6
 var currentHandAnimationTimer = 0
 
 func _ready():
+	MessageBus.activate_game.connect(toggle_game)
+	
 	var game = get_parent()
 	tickets = game.get_level().tickets
 	
@@ -74,17 +73,15 @@ func incorrect():
 	lives -= 1
 
 	if lives == 0:
-		game_over.emit()
+		MessageBus.game_over.emit('You failed to many ticket validations')
 
 @onready var done = $Done
 
 
-func get_done():
-	return currentTicket == null
-	
 func animateHand(delta):
 	if currentTicket == null:
 		done.visible = true
+		MessageBus.tickets_done.emit()
 		return
 		
 	if handDown:
@@ -117,10 +114,10 @@ func animateHand(delta):
 		currentTicket.position.y = 137
 		currentTicket.position.y = sway(currentTicket.position.y)
 
-func enable_game(n):
-	active = n == 'tickets'
+func toggle_game(n):
+	active = n == MessageBus.GAMES.TICKETS
 	if active:
-		activated.emit(self.position)
+		MessageBus.move_frame.emit(self.position)
 
 @onready var control = $TicketContainer
 
