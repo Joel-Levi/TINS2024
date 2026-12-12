@@ -61,7 +61,8 @@ func _process(delta):
 		target_label.add_theme_color_override("font_color", Color(0.0,1.0,0.0,1.0))
 	
 	if invalid_timer > invalid_timer_limit:
-		MessageBus.game_over.emit('You failed to match the target speed')
+		pass
+		#MessageBus.game_over.emit('You failed to match the target speed')
 	
 	if !active: 
 		return

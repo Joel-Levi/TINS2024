@@ -1,12 +1,16 @@
-[gd_scene load_steps=25 format=3 uid="uid://bp2n881o8icdt"]
+[gd_scene format=3 uid="uid://bp2n881o8icdt"]
 
-[ext_resource type="Script" path="res://scripts/coalController.gd" id="1_c3ekm"]
+[ext_resource type="Script" uid="uid://cilntlkh1g107" path="res://scripts/coalController.gd" id="1_c3ekm"]
 [ext_resource type="Texture2D" uid="uid://cho2n81ga3ulw" path="res://assets/coal/BG Coal 2.png" id="2_8xx7w"]
 [ext_resource type="Texture2D" uid="uid://cts5fgas3at4" path="res://assets/coal/SB Coal Clouds.png" id="2_blxvd"]
 [ext_resource type="Texture2D" uid="uid://ri2q3vpr2cah" path="res://assets/coal/SB Coal Bushes.png" id="3_yiqp6"]
 [ext_resource type="Texture2D" uid="uid://ebsdqo7155pu" path="res://assets/coal/Chauveline.png" id="5_rdgim"]
 [ext_resource type="Texture2D" uid="uid://bupkg7uuubgix" path="res://assets/coal/Vlam 2.png" id="6_hff61"]
 [ext_resource type="Texture2D" uid="uid://bh14pvv2gyqio" path="res://assets/coal/Vlam 1.png" id="6_q2tbh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgerc"]
+atlas = ExtResource("5_rdgim")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xvvll"]
 atlas = ExtResource("5_rdgim")
@@ -15,14 +19,6 @@ region = Rect2(96, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_hpmff"]
 atlas = ExtResource("5_rdgim")
 region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bgerc"]
-atlas = ExtResource("5_rdgim")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ugw1a"]
-atlas = ExtResource("5_rdgim")
-region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ntqhg"]
 atlas = ExtResource("5_rdgim")
@@ -36,29 +32,31 @@ region = Rect2(32, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_bgerc")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 120.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_xvvll")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hpmff")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bgerc")
 }],
-"loop": false,
+"loop": 0,
 "name": &"left",
 "speed": 7.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ugw1a")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ntqhg")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kghd0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"right",
 "speed": 7.0
 }]
@@ -114,7 +112,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ii343")
 }],
-"loop": true,
+"loop": 1,
 "name": &"big",
 "speed": 9.0
 }, {
@@ -122,7 +120,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uoyu7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"empty",
 "speed": 5.0
 }, {
@@ -139,17 +137,17 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7jqt5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"small",
 "speed": 7.0
 }]
 
-[node name="Coal" type="Node2D"]
+[node name="Coal" type="Node2D" unique_id=1160900777]
 script = ExtResource("1_c3ekm")
 
-[node name="Control" type="Control" parent="."]
-clip_contents = true
+[node name="Control" type="Control" parent="." unique_id=1240429609]
 custom_minimum_size = Vector2(128, 128)
+clip_contents = true
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -163,31 +161,31 @@ offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Clouds" type="Node2D" parent="Control"]
+[node name="Clouds" type="Node2D" parent="Control" unique_id=601001284]
 position = Vector2(64, 64)
 
-[node name="SbCoalClouds2" type="Sprite2D" parent="Control/Clouds"]
+[node name="SbCoalClouds2" type="Sprite2D" parent="Control/Clouds" unique_id=42882011]
 scale = Vector2(2, 2)
 texture = ExtResource("2_blxvd")
 
-[node name="SbCoalClouds" type="Sprite2D" parent="Control/Clouds"]
+[node name="SbCoalClouds" type="Sprite2D" parent="Control/Clouds" unique_id=481480417]
 position = Vector2(-128, 0)
 scale = Vector2(2, 2)
 texture = ExtResource("2_blxvd")
 
-[node name="Bushes" type="Node2D" parent="Control"]
+[node name="Bushes" type="Node2D" parent="Control" unique_id=495560916]
 position = Vector2(64, 64)
 
-[node name="SbCoalBushes2" type="Sprite2D" parent="Control/Bushes"]
+[node name="SbCoalBushes2" type="Sprite2D" parent="Control/Bushes" unique_id=1041763747]
 scale = Vector2(2, 2)
 texture = ExtResource("3_yiqp6")
 
-[node name="SbCoalBushes" type="Sprite2D" parent="Control/Bushes"]
+[node name="SbCoalBushes" type="Sprite2D" parent="Control/Bushes" unique_id=246186540]
 position = Vector2(-128, 0)
 scale = Vector2(2, 2)
 texture = ExtResource("3_yiqp6")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=968924268]
 custom_minimum_size = Vector2(128, 128)
 anchors_preset = 8
 anchor_left = 0.5
@@ -201,27 +199,27 @@ offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer"]
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=597150731]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 texture = ExtResource("2_8xx7w")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=899505539]
 position = Vector2(10, 29)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_al6nq")
-animation = &"right"
+animation = &"left"
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1688063858]
 zoom = Vector2(8, 8)
 
-[node name="Fire" type="AnimatedSprite2D" parent="."]
+[node name="Fire" type="AnimatedSprite2D" parent="." unique_id=306110081]
 position = Vector2(-34, 39)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_cu7v4")
 animation = &"empty"
 
-[node name="warning" type="Label" parent="."]
+[node name="warning" type="Label" parent="." unique_id=1020345247]
 offset_left = -5.0
 offset_top = -38.0
 offset_right = 101.0

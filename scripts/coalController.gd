@@ -21,7 +21,6 @@ func _ready() -> void:
 	MessageBus.activate_game.connect(toggle_game)
 	MessageBus.speed_changed.connect(_on_driver_speed_changed)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	warning.visible = total < 20
 	
