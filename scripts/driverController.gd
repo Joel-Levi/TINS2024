@@ -5,7 +5,7 @@ signal trip_done
 @onready var train = $Train
 
 var active = true
-var current_speed = 0
+var current_speed: int = 0
 var target_speeds
 var done = false
 
@@ -14,14 +14,17 @@ var current_target_speed = 0
 
 var invalid_timer = 0
 var invalid_timer_limit = 8
-var range = 5
+var safe_range = 5
 
-var moving_timer = 0
 var speed_mod = 1
+var handle_speed = 30
 
 @onready var shaft = $Shaft
 @onready var debug_label = $DebugLabel
 @onready var target_label = $TargetSpeed
+@onready var warning = $warning
+
+var currently_warning = false
 
 func _ready():
 	MessageBus.activate_game.connect(toggle_game)
@@ -48,17 +51,25 @@ func _process(delta):
 		target_speeds.pop_front()
 		target_label.text = str(current_target_speed)
 		if target_speeds.size() == 0:
-			trip_done.emit()
+			MessageBus.trip_done.emit()
 			done = true
 	
 	var current_diff =  (current_speed - current_target_speed)
 	
-	if current_diff > range || current_diff < range*-1:
+	if current_diff > safe_range || current_diff < safe_range*-1:
 		invalid_timer += delta
-		target_label.add_theme_color_override("font_color", Color(1.0,0.0,0.0,1.0))
+		
+		if !currently_warning:
+			currently_warning = true
+			target_label.add_theme_color_override("font_color", Color(.7,0.0,0.1,1.0))
+			warning.start_blinking()
 	else:
 		invalid_timer = 0
-		target_label.add_theme_color_override("font_color", Color(0.0,1.0,0.0,1.0))
+		
+		if currently_warning:
+			currently_warning = false
+			target_label.add_theme_color_override("font_color", Color(.6,.8,.2,255))
+			warning.stop_blinking()
 	
 	if invalid_timer > invalid_timer_limit:
 		pass
@@ -68,28 +79,20 @@ func _process(delta):
 		return
 		
 	if Input.is_action_pressed('right') && current_speed < 100:
-		moving_timer+= delta
 		speed_mod = 1
 		
 	if Input.is_action_pressed("left") && current_speed > 1:
-		moving_timer+= delta
 		speed_mod = -1
 	
 	if Input.is_action_pressed("left") && Input.is_action_pressed("right"):
 		speed_mod = 0
-		moving_timer = 0
 	if !Input.is_action_pressed("left") && !Input.is_action_pressed("right"):
 		speed_mod = 0
-		moving_timer = 0
-	
 	
 	if current_speed >= 0 && current_speed <= 100:
-		current_speed += int(round(3.0 * moving_timer * moving_timer)) * speed_mod
-		current_speed = clamp(0, current_speed, 100)
-	
-	#if current_speed % 10:
-	MessageBus.speed_changed.emit(current_speed)
-	
+		current_speed = clamp(0, current_speed + round((handle_speed * delta) * speed_mod), 100)
+		MessageBus.speed_changed.emit(current_speed)
+		
 	if current_speed == 0:
 		train.stop()
 	if current_speed != 0 && !train.playing:

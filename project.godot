@@ -35,6 +35,7 @@ window/size/viewport_height=1024
 [gui]
 
 theme/default_font_antialiasing=0
+theme/custom="uid://qmni7yctga8e"
 theme/custom_font="res://assets/tiny-3x5 (1).ttf"
 
 [input]

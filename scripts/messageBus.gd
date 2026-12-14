@@ -8,3 +8,4 @@ signal game_over
 signal catering_done
 signal tickets_done
 signal speed_changed(speed: int)
+signal trip_done

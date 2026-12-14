@@ -17,8 +17,7 @@ offset_bottom = 1026.0
 color = Color(0.0862745, 0.121569, 0.105882, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=194689643]
-position = Vector2(576, 324)
-offset = Vector2(-64, 187.33)
+position = Vector2(511, 512)
 
 [node name="Catering" parent="." unique_id=81499442 groups=["games"] instance=ExtResource("5_7eua5")]
 position = Vector2(256, 768)
@@ -78,13 +77,5 @@ offset_bottom = 949.0
 theme_override_font_sizes/font_size = 64
 text = "TITLE"
 
-[connection signal="activated" from="Catering" to="." method="_on_catering_activated"]
-[connection signal="game_over" from="Driver" to="." method="_on_driver_game_over"]
-[connection signal="speed_changed" from="Driver" to="Catering" method="_on_driver_speed_changed"]
-[connection signal="speed_changed" from="Driver" to="Coal" method="_on_driver_speed_changed"]
 [connection signal="trip_done" from="Driver" to="." method="_on_driver_trip_done"]
-[connection signal="activated" from="Coal" to="." method="_on_coal_activated"]
-[connection signal="game_over" from="Coal" to="." method="_on_coal_game_over"]
-[connection signal="activated" from="Tickets" to="." method="_on_tickets_activated"]
-[connection signal="game_over" from="Tickets" to="." method="_on_tickets_game_over"]
 [connection signal="pressed" from="ColorRect2/Button" to="." method="_on_button_pressed"]

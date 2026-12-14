@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cqt60qw15mxfu" path="res://assets/title/SB POV.png" id="1_3m208"]
 [ext_resource type="Script" uid="uid://blngeuyo6favc" path="res://scripts/title.gd" id="1_f88xe"]
 [ext_resource type="Texture2D" uid="uid://oytkx0gwxkgf" path="res://assets/Frame.png" id="2_fv74e"]
+[ext_resource type="Texture2D" uid="uid://bdfya6x5uxmy2" path="res://assets/title/medal.png" id="4_b3w7a"]
 [ext_resource type="AudioStream" uid="uid://besiawes1axq4" path="res://assets/Piano 1.mp3" id="4_h2yac"]
 
 [node name="Title" type="Node2D" unique_id=712860370]
@@ -44,25 +45,80 @@ offset_left = 174.0
 offset_top = 638.0
 offset_right = 517.0
 offset_bottom = 1305.0
-scale = Vector2(2, 2)
+scale = Vector2(1.96, 1.96)
 
 [node name="Level 1" type="Button" parent="Control/VBoxContainer" unique_id=1313467572]
 layout_mode = 2
 text = "LEVEL 1: AVIGNON -> TOULOUSE"
 alignment = 0
 
+[node name="TextureRect" type="TextureRect" parent="Control/VBoxContainer/Level 1" unique_id=1546983495]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -26.673004
+offset_top = -10.548
+offset_right = -2.6730042
+offset_bottom = 13.452
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_b3w7a")
+stretch_mode = 2
+
 [node name="Level 2" type="Button" parent="Control/VBoxContainer" unique_id=282603963]
 layout_mode = 2
 text = "LEVEL 2: LYON -> PARIS"
 alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="Control/VBoxContainer/Level 2" unique_id=1832871798]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -26.673004
+offset_top = -10.548
+offset_right = -2.6730042
+offset_bottom = 13.452
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_b3w7a")
+stretch_mode = 2
 
 [node name="Level 3" type="Button" parent="Control/VBoxContainer" unique_id=1017205482]
 layout_mode = 2
 text = "LEVEL 3: LILLE -> MARSEILLE"
 alignment = 0
 
+[node name="TextureRect" type="TextureRect" parent="Control/VBoxContainer/Level 3" unique_id=360521852]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -26.673004
+offset_top = -10.548
+offset_right = -2.6730042
+offset_bottom = 13.452
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("4_b3w7a")
+stretch_mode = 2
+
 [node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1507520206]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.92156863, 0.81960785, 1)
 text = "MADE BY BLZR & BAUKETOP"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1373888966]

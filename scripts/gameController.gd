@@ -2,7 +2,7 @@ extends Node
 
 signal won
 
-const games = [ MessageBus.GAMES.CATERING, MessageBus.GAMES.DRIVER, MessageBus.GAMES.COAL, MessageBus.GAMES.TICKETS ]
+var games = [ MessageBus.GAMES.DRIVER, MessageBus.GAMES.COAL, MessageBus.GAMES.CATERING, MessageBus.GAMES.TICKETS ]
 var gameIndex = 0
 var level
 
@@ -20,6 +20,7 @@ func _ready():
 	
 	MessageBus.catering_done.connect(func(): cateringDone = true)
 	MessageBus.tickets_done.connect(func(): ticketsDone = true)
+	MessageBus.trip_done.connect(_on_driver_trip_done)
 
 func _process(delta):
 	if Input.is_action_just_pressed("switch"):
@@ -27,7 +28,6 @@ func _process(delta):
 		
 		if gameIndex >= games.size():
 			gameIndex = 0
-		print(MessageBus.GAMES)
 		MessageBus.activate_game.emit(games[gameIndex])
 
 func _on_driver_trip_done():

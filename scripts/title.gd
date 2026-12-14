@@ -104,17 +104,17 @@ var game = preload("res://scenes/game.tscn")
 func enableControls():
 	controls.process_mode = Node.PROCESS_MODE_ALWAYS
 
-@onready var l1 = $"Control/VBoxContainer/Level 1"
-@onready var l2 = $"Control/VBoxContainer/Level 2"
-@onready var l3 = $"Control/VBoxContainer/Level 3"
+@onready var l1 = $"Control/VBoxContainer/Level 1/TextureRect"
+@onready var l2 = $"Control/VBoxContainer/Level 2/TextureRect"
+@onready var l3 = $"Control/VBoxContainer/Level 3/TextureRect"
 
 func won(level):
 	if level == 1:
-		l1.text = l1.text + ' (COMPLETED)'
+		l1.show()
 	if level == 2:
-		l2.text = l2.text + ' (COMPLETED)'
+		l2.show()
 	if level == 3:
-		l3.text = l3.text + ' (COMPLETED)'
+		l3.show()
 
 func _on_level_1_pressed():
 	var g = game.instantiate()

@@ -1,16 +1,16 @@
-[gd_scene load_steps=7 format=3 uid="uid://djyx3h70ucgm1"]
+[gd_scene format=3 uid="uid://djyx3h70ucgm1"]
 
-[ext_resource type="Script" path="res://scripts/ticketController.gd" id="1_33vwe"]
+[ext_resource type="Script" uid="uid://6gt4ywsgk6gn" path="res://scripts/ticketController.gd" id="1_33vwe"]
 [ext_resource type="Texture2D" uid="uid://ck1qp8rxa4iut" path="res://assets/tickets/SB POV.png" id="2_6m6p4"]
 [ext_resource type="Texture2D" uid="uid://bwn7kjheu331w" path="res://assets/tickets/BG Ticket 2.png" id="3_wd8xw"]
 [ext_resource type="AudioStream" uid="uid://beligo1icioh5" path="res://assets/tickets/Bon.mp3" id="5_ph0ck"]
 [ext_resource type="AudioStream" uid="uid://blwj1shggepos" path="res://assets/tickets/Non.mp3" id="6_ku64n"]
 [ext_resource type="AudioStream" uid="uid://bio06i4u3iryn" path="res://assets/tickets/Zut.mp3" id="6_tdkto"]
 
-[node name="Tickets" type="Node2D"]
+[node name="Tickets" type="Node2D" unique_id=1765952095]
 script = ExtResource("1_33vwe")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=789035709]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -23,22 +23,22 @@ offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect2" type="TextureRect" parent="CenterContainer"]
+[node name="TextureRect2" type="TextureRect" parent="CenterContainer" unique_id=1863160096]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 texture = ExtResource("2_6m6p4")
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer"]
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=1314492712]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 texture = ExtResource("3_wd8xw")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=954184853]
 zoom = Vector2(8, 8)
 
-[node name="TicketContainer" type="Control" parent="."]
-clip_contents = true
+[node name="TicketContainer" type="Control" parent="." unique_id=514717827]
 custom_minimum_size = Vector2(128, 128)
+clip_contents = true
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -52,7 +52,7 @@ offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Done" type="Label" parent="."]
+[node name="Done" type="Label" parent="." unique_id=969542413]
 visible = false
 offset_left = -65.0
 offset_top = -24.0
@@ -64,27 +64,27 @@ text = "All tickets
 checked!"
 horizontal_alignment = 1
 
-[node name="Bon" type="AudioStreamPlayer" parent="."]
+[node name="Bon" type="AudioStreamPlayer" parent="." unique_id=656758641]
 stream = ExtResource("5_ph0ck")
 
-[node name="Non" type="AudioStreamPlayer" parent="."]
+[node name="Non" type="AudioStreamPlayer" parent="." unique_id=308896488]
 stream = ExtResource("6_ku64n")
 
-[node name="Bon2" type="Label" parent="."]
+[node name="Bon2" type="Label" parent="." unique_id=218639296]
 offset_left = 36.0
 offset_top = 44.0
 offset_right = 76.0
 offset_bottom = 66.0
 text = "BON"
 
-[node name="Non2" type="Label" parent="."]
+[node name="Non2" type="Label" parent="." unique_id=2112960941]
 offset_left = -60.0
 offset_top = 44.0
 offset_right = -18.0
 offset_bottom = 66.0
 text = "NON "
 
-[node name="date" type="Label" parent="."]
+[node name="date" type="Label" parent="." unique_id=595079346]
 offset_left = -61.0
 offset_top = 35.0
 offset_right = 64.0
@@ -92,13 +92,13 @@ offset_bottom = 57.0
 text = "1-4"
 horizontal_alignment = 1
 
-[node name="lives" type="Label" parent="."]
+[node name="lives" type="Label" parent="." unique_id=1329996801]
 offset_left = -19.0
 offset_top = 45.0
 offset_right = 21.0
 offset_bottom = 67.0
-theme_override_colors/font_color = Color(0.941176, 0, 0, 1)
+theme_override_colors/font_color = Color(0.8, 0.38431373, 0.2901961, 1)
 horizontal_alignment = 1
 
-[node name="Zut" type="AudioStreamPlayer" parent="."]
+[node name="Zut" type="AudioStreamPlayer" parent="." unique_id=5701145]
 stream = ExtResource("6_tdkto")

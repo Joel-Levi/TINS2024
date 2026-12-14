@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://ebsdqo7155pu" path="res://assets/coal/Chauveline.png" id="5_rdgim"]
 [ext_resource type="Texture2D" uid="uid://bupkg7uuubgix" path="res://assets/coal/Vlam 2.png" id="6_hff61"]
 [ext_resource type="Texture2D" uid="uid://bh14pvv2gyqio" path="res://assets/coal/Vlam 1.png" id="6_q2tbh"]
+[ext_resource type="Texture2D" uid="uid://b2epvsdp0n1" path="res://assets/warning.png" id="8_0tt2m"]
+[ext_resource type="Script" uid="uid://b60t7bdmynhc4" path="res://scripts/blink.gd" id="9_uhxyx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bgerc"]
 atlas = ExtResource("5_rdgim")
@@ -219,10 +221,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_cu7v4")
 animation = &"empty"
 
-[node name="warning" type="Label" parent="." unique_id=1020345247]
-offset_left = -5.0
-offset_top = -38.0
-offset_right = 101.0
-offset_bottom = 31.0
-theme_override_colors/font_color = Color(0.854902, 0, 0, 1)
-text = "LOW COAL"
+[node name="Warning" type="Sprite2D" parent="." unique_id=484031805]
+position = Vector2(0, -40)
+texture = ExtResource("8_0tt2m")
+script = ExtResource("9_uhxyx")

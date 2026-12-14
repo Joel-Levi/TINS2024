@@ -11,24 +11,34 @@ var shovelPos = 0
 var total = 25
 var current_burn_time = 0
 
-@onready var warning = $warning
+@onready var warning = $Warning
 @onready var character = $AnimatedSprite2D
 @onready var bg_cloud = $Control/Clouds
 @onready var fire = $Fire
 @onready var bg_bush = $Control/Bushes
+
+var currently_warning = false
 
 func _ready() -> void:
 	MessageBus.activate_game.connect(toggle_game)
 	MessageBus.speed_changed.connect(_on_driver_speed_changed)
 
 func _process(delta):
-	warning.visible = total < 20
 	
-	if total > 0:
-		warning.text = 'LOW COAL'
-	else:
-		warning.text = 'NO COAL'
+	if total < 20 && !currently_warning:
+		currently_warning = true
+		warning.start_blinking()
 	
+	if total > 20 && currently_warning:
+		currently_warning = false
+		warning.stop_blinking()
+	
+	#
+	#if total > 0:
+	#	warning.text = 'LOW COAL'
+	#else:
+	#	warning.text = 'NO COAL'
+	#
 	if (bg_cloud.position.x + speed*0.015  > 127+64):
 		bg_cloud.position.x = 64
 	else:
