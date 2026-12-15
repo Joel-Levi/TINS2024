@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 	if total <= 0:
 		current_grace += delta
 		if current_grace > grace:
-			MessageBus.game_over.emit('You ran out of coal')
+			failed.emit('You ran out of coal')
 	else:
 		current_grace = 0
 	

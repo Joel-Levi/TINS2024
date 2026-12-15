@@ -41,8 +41,7 @@ func create_air():
 	
 func next_table(offset):
 	if tables.size() == currentTable + 2:
-		done = true
-		MessageBus.catering_done.emit()
+		complete()
 		return 
 	if tables[currentTable+offset][0]:
 		create_food()
@@ -147,7 +146,7 @@ func _process(delta: float) -> void:
 
 
 func set_active(a: bool) -> void:
-	active = a
+	super.set_active(a)
 	if active: 
 		audio.play()
 		debug_label.add_theme_color_override("font_color", Color(1.0,0.0,0.0,1.0))

@@ -1,6 +1,7 @@
 extends Node
 
 signal won
+signal return_to_title
 
 @onready var driver: Driver = $Driver
 @onready var catering: MiniGame = $Catering
@@ -47,7 +48,7 @@ func _on_driver_trip_done() -> void:
 		game_over_function('You did not do all the catering')
 		return
 		
-	MessageBus.won.emit(level.number)
+	won.emit(level.number)
 	game_over_function('YOU WIN')
 
 func game_over_function(reasonText: String) ->void:
@@ -62,5 +63,5 @@ func game_over_function(reasonText: String) ->void:
 
 func _on_button_pressed() -> void:
 	get_tree().paused = false
-	MessageBus.return_to_title.emit()
+	return_to_title.emit()
 	queue_free()

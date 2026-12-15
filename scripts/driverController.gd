@@ -46,8 +46,7 @@ func _process(delta: float) -> void:
 		target_speeds.pop_front()
 		target_label.text = "%d" % roundi(current_target_speed)
 		if target_speeds.size() == 0:
-			MessageBus.trip_done.emit()
-			done = true
+			complete()
 	
 	var current_diff :=  (roundi(current_speed) - current_target_speed)
 	
@@ -67,7 +66,7 @@ func _process(delta: float) -> void:
 			warning.stop_blinking()
 	
 	if invalid_timer > invalid_timer_limit:
-		MessageBus.game_over.emit('You failed to match the target speed')
+		failed.emit('You failed to match the target speed')
 	
 	if !active: 
 		return

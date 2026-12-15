@@ -1,29 +1,30 @@
 extends MiniGame
 
-var ticketScene = preload("res://scenes/ticket.tscn")
+var ticketScene: PackedScene = preload("res://scenes/ticket.tscn")
 
-@onready var bon = $Bon
-@onready var non = $Non
-@onready var zut = $Zut
+@onready var bon := $Bon
+@onready var non := $Non
+@onready var zut := $Zut
 
-@onready var date = $date
+@onready var date := $date
 
-var lives = 3
+var lives := 3
 
-var gameover = false
-var tickets
-var currentTicket
-var changeTicket = true
+var tickets: Array[bool]
 
-var rng
+var currentTicketIndex := 0
+var currentTicket: Ticket
+var changeTicket := true
 
-var handDown = false
-var handSpeed = 5
-var handTime = .6
+var rng: RandomNumberGenerator
 
-@onready var debug_label = $DebugLabel
+var handDown: bool = false
+var handSpeed: float = 5
+var handTime: float = .6
 
-var currentHandAnimationTimer = 0
+@onready var debug_label: Label = $DebugLabel
+
+var currentHandAnimationTimer: float = 0
 
 func _ready() -> void:
 	rng = RandomNumberGenerator.new()
@@ -32,11 +33,7 @@ func setup(level:LevelData) -> void:
 	tickets = level.tickets
 	generate_ticket(tickets[0])
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	if gameover: 
-		return
-	
+func _process(delta: float) ->void:
 	date.text = current_date
 	lives_label.text = str(lives)
 	animateHand(delta)
@@ -45,35 +42,33 @@ func _process(delta):
 		return
 		
 	if Input.is_action_just_released('right') == true:
-		if tickets[0] == true:
+		if tickets[currentTicketIndex] == true:
 			correct()
 			bon.play()
 		else:
 			incorrect()
 			
 	if Input.is_action_just_released("left"):
-		if tickets[0] == false:
+		if tickets[currentTicketIndex] == false:
 			non.play()
 			correct()
 		else:
 			incorrect()
 
-func correct():
+func correct() -> void:
 	handDown = true
 
-@onready var lives_label = $lives
+@onready var lives_label: Label = $lives
 
-func incorrect():
+func incorrect() -> void:
 	zut.play()
 	lives -= 1
 
 	if lives == 0:
-		MessageBus.game_over.emit('You failed to many ticket validations')
+		failed.emit('You failed to many ticket validations')
 
-@onready var doneMessage = $Done
-
-
-func animateHand(delta):
+@onready var doneMessage: Label = $Done
+func animateHand(delta: float) -> void:
 	if currentTicket == null:
 		return
 		
@@ -86,14 +81,14 @@ func animateHand(delta):
 		if currentHandAnimationTimer > handTime:
 			if changeTicket:
 				changeTicket = false
-				tickets.pop_front()
-				if tickets.size() == 0:
+				currentTicketIndex += 1
+				if currentTicketIndex == tickets.size() -1:
 					currentTicket.queue_free()
 					doneMessage.visible = true
-					MessageBus.tickets_done.emit()
+					complete()
 					return
 				else:
-					currentTicket.set_label_text(generate_ticket_text(tickets[0]))
+					currentTicket.set_label_text(generate_ticket_text(tickets[currentTicketIndex]))
 			
 			if (currentTicket.rotation + handSpeed*delta > .1):
 				handDown = false
@@ -109,29 +104,29 @@ func animateHand(delta):
 		currentTicket.position.y = 137
 		currentTicket.position.y = sway(currentTicket.position.y)
 
-@onready var control = $TicketContainer
+@onready var control: Control = $TicketContainer
 
-func generate_ticket(valid):
-	var ticket = ticketScene.instantiate()
+func generate_ticket(valid: bool) -> void:
+	var ticket := ticketScene.instantiate()
 	control.add_child(ticket)
 	ticket.set_label_text(generate_ticket_text(valid))
 	ticket.position.x = 94
 	ticket.position.y = 137
 	currentTicket = ticket
 
-var sway_magnitude = 3
-var sway_timer = 0
-var sway_period = 20
+var sway_magnitude: float = 3
+var sway_timer: float = 0
+var sway_period: float = 20
 	
-func sway(start):
-	var displacement = sway_magnitude * sin(sway_timer / rng.randf_range(sway_period, 20))
-	var v = start + displacement
+func sway(start:float)-> float:
+	var displacement := sway_magnitude * sin(sway_timer / rng.randf_range(sway_period, 20))
+	var v := start + displacement
 	sway_timer += 1
 	return v
 
-var current_date = '2-5'
-var current_month = 5
-var months =  [
+var current_date := '2-5'
+var current_month := 5
+var months :=  [
 'Jan',
 'Fév',
 'Mars',
@@ -146,28 +141,29 @@ var months =  [
 'Déc'
 ]
 
-func generate_ticket_text(valid):
+func generate_ticket_text(valid: bool) -> String:
 	if valid:
-		var type = rng.randi_range(1,2)
+		var type := rng.randi_range(1,2)
 		if type == 2:
 			return months[current_month-1]
 		if type == 1:
 			return current_date
 	else:
-		var type = rng.randi_range(1,2)
+		var type := rng.randi_range(1,2)
 		if type == 2:
-			var month = rng.randi_range(0,11)
+			var month := rng.randi_range(0,11)
 			while month == current_month - 1:
 				month = rng.randi_range(0,11)
 			
 			return months[month]
 			
 		if type == 1:
-			var d = random_date()
+			var d := random_date()
 			while d == current_date:
 				d = random_date()
 			
 			return d
+	return ""
 
 func random_date() -> String:
 	return "%d-%d" % [rng.randi_range(1,31), rng.randi_range(0,11)]
