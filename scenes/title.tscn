@@ -9,54 +9,74 @@
 [ext_resource type="Resource" uid="uid://c6lw5muwulitw" path="res://levels/level_2.tres" id="4_ygloa"]
 [ext_resource type="Resource" uid="uid://b6oxteylesglm" path="res://levels/level_3.tres" id="5_6civk"]
 
-[node name="Title" type="Node2D" unique_id=712860370]
+[node name="Control" type="Control" unique_id=83188468]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_f88xe")
 levels = Array[ExtResource("2_hiwto")]([ExtResource("3_w65of"), ExtResource("4_ygloa"), ExtResource("5_6civk")])
 
-[node name="Control" type="Control" parent="." unique_id=83188468]
-layout_mode = 3
-anchors_preset = 0
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1373888966]
+process_mode = 3
+position = Vector2(46.544426, 273.05896)
+scale = Vector2(0.5102041, 0.5102041)
+stream = ExtResource("4_h2yac")
+autoplay = true
 
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1742818612]
-layout_mode = 0
-offset_right = 1024.0
-offset_bottom = 1024.0
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1742818612]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_3m208")
-expand_mode = 2
 
-[node name="Label" type="Label" parent="Control" unique_id=2053495294]
-layout_mode = 0
-offset_left = 299.0
-offset_top = 206.0
-offset_right = 727.0
-offset_bottom = 385.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1738267659]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.19748
+offset_top = -44.390015
+offset_right = -54.19751
+offset_bottom = -27.390015
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1507520206]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.92156863, 0.81960785, 1)
+theme_override_font_sizes/font_size = 12
+text = "MADE BY BLZR & BAUKETOP"
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2000908717]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_fv74e")
+
+[node name="Label" type="Label" parent="." unique_id=2053495294]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -103.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.32549, 0.164706, 0.0313726, 1)
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 24
 text = "SYMPHONIE 
 DU TRAIN"
 horizontal_alignment = 1
-
-[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=2000908717]
-custom_minimum_size = Vector2(1024, 1024)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_fv74e")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1738267659]
-layout_mode = 0
-offset_left = 174.0
-offset_top = 638.0
-offset_right = 517.0
-offset_bottom = 1305.0
-scale = Vector2(1.96, 1.96)
-
-[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=1507520206]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9372549, 0.92156863, 0.81960785, 1)
-text = "MADE BY BLZR & BAUKETOP"
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1373888966]
-process_mode = 3
-stream = ExtResource("4_h2yac")
-autoplay = true

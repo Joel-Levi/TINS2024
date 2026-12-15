@@ -22,8 +22,6 @@ var handDown: bool = false
 var handSpeed: float = 5
 var handTime: float = .6
 
-@onready var debug_label: Label = $DebugLabel
-
 var currentHandAnimationTimer: float = 0
 
 func _ready() -> void:

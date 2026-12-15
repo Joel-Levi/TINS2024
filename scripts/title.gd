@@ -1,9 +1,8 @@
-extends Node2D
+extends Control
 
 var game: PackedScene = preload("res://scenes/game.tscn")
 
-@onready var controls: Control = $Control
-@onready var button_box: VBoxContainer = $Control/VBoxContainer
+@onready var button_box: VBoxContainer = $VBoxContainer
 
 @export var levels: Array[LevelData] = []
 
@@ -18,6 +17,6 @@ func _ready() -> void:
 func start_game(level: LevelData) -> void:
 	var g: Node = game.instantiate()
 	g.level = level
-	controls.process_mode = Node.PROCESS_MODE_DISABLED
-	g.return_to_title.connect(func() -> void: controls.process_mode = Node.PROCESS_MODE_ALWAYS)
+	button_box.process_mode = Node.PROCESS_MODE_DISABLED
+	g.return_to_title.connect(func() -> void: button_box.process_mode = Node.PROCESS_MODE_ALWAYS)
 	add_child(g)

@@ -33,9 +33,11 @@ gdscript/warnings/untyped_declaration=1
 
 [display]
 
-window/size/viewport_width=1024
-window/size/viewport_height=1024
-window/stretch/mode="viewport"
+window/size/viewport_width=800
+window/size/viewport_height=450
+window/size/window_width_override=960
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
 
 [gui]
 
@@ -133,3 +135,4 @@ up={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
