@@ -1,11 +1,12 @@
-extends Node
+class_name Driver 
+extends MiniGame
+
+signal speed_changed(speed: float)
 
 @onready var train = $Train
 
-var active = true
 var current_speed: float = 0
 var target_speeds
-var done = false
 
 var current_time = 0
 var current_target_speed: float = 0
@@ -21,20 +22,16 @@ var handle_speed = 30
 @onready var debug_label = $DebugLabel
 @onready var target_label = $TargetSpeed
 @onready var warning = $warning
+@onready var mountains: Mountains = $Control/mountains
+var currently_warning := false
 
-var currently_warning = false
-
-func _ready():
-	MessageBus.activate_game.connect(toggle_game)
-	
-	var game = get_parent()
-	target_speeds = game.get_level().target_speeds
-	
+func setup(level: LevelData) -> void:
+	target_speeds = level.target_speeds
 	current_target_speed = target_speeds[0][1]
 	target_speeds.pop_front()
 	target_label.text = "%d" % roundi(current_target_speed)
 
-func _process(delta):
+func _process(delta: float) -> void:
 	if done:
 		return
 	
@@ -77,7 +74,8 @@ func _process(delta):
 		
 	speed_mod = Input.get_axis("left", "right")
 	current_speed = clampf(current_speed + (handle_speed * delta) * speed_mod, 0, 100)
-	MessageBus.speed_changed.emit(current_speed)
+	speed_changed.emit(current_speed)
+	mountains.set_speed(current_speed)
 		
 	if current_speed == 0:
 		train.stop()
@@ -85,8 +83,3 @@ func _process(delta):
 		train.play()
 		
 	train.pitch_scale = remap(current_speed,0.0,100.0,1.0,2.0)
-
-func toggle_game(n):
-	active = n == MessageBus.GAMES.DRIVER
-	if active:
-		MessageBus.move_frame.emit(self.position)

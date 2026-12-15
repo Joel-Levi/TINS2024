@@ -1,4 +1,4 @@
-extends Node
+extends MiniGame
 
 var ticketScene = preload("res://scenes/ticket.tscn")
 
@@ -10,7 +10,6 @@ var ticketScene = preload("res://scenes/ticket.tscn")
 
 var lives = 3
 
-var active = false
 var gameover = false
 var tickets
 var currentTicket
@@ -26,13 +25,11 @@ var handTime = .6
 
 var currentHandAnimationTimer = 0
 
-func _ready():
-	MessageBus.activate_game.connect(toggle_game)
-	
-	var game = get_parent()
-	tickets = game.get_level().tickets
-	
+func _ready() -> void:
 	rng = RandomNumberGenerator.new()
+
+func setup(level:LevelData) -> void:
+	tickets = level.tickets
 	generate_ticket(tickets[0])
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -43,8 +40,6 @@ func _process(delta):
 	date.text = current_date
 	lives_label.text = str(lives)
 	animateHand(delta)
-
-
 
 	if !active || handDown: 
 		return
@@ -75,7 +70,7 @@ func incorrect():
 	if lives == 0:
 		MessageBus.game_over.emit('You failed to many ticket validations')
 
-@onready var done = $Done
+@onready var doneMessage = $Done
 
 
 func animateHand(delta):
@@ -94,7 +89,7 @@ func animateHand(delta):
 				tickets.pop_front()
 				if tickets.size() == 0:
 					currentTicket.queue_free()
-					done.visible = true
+					doneMessage.visible = true
 					MessageBus.tickets_done.emit()
 					return
 				else:
@@ -113,11 +108,6 @@ func animateHand(delta):
 	if rng.randi_range(0,10) == 1:
 		currentTicket.position.y = 137
 		currentTicket.position.y = sway(currentTicket.position.y)
-
-func toggle_game(n):
-	active = n == MessageBus.GAMES.TICKETS
-	if active:
-		MessageBus.move_frame.emit(self.position)
 
 @onready var control = $TicketContainer
 

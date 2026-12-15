@@ -1,3 +1,4 @@
+class_name Mountains
 extends Node2D
 
 var mountain = preload("res://scripts/mountain.gd")
@@ -14,13 +15,14 @@ var speed = 0
 
 var timer := Timer.new()
 
+func set_speed(s: float) -> void:
+	speed = s
+
 func _ready():
 	timer.wait_time = 1.0
 	timer.timeout.connect(_on_tick)
 	add_child(timer)
 	timer.start()
-	
-	MessageBus.speed_changed.connect(func(s: float)-> void: speed = s)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

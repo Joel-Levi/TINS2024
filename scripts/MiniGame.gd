@@ -1,0 +1,10 @@
+class_name MiniGame extends Node
+
+signal failed(reason: String)
+signal completed
+
+var done := false
+var active := false: set = set_active
+func setup(level: LevelData) -> void: pass
+func set_active(value: bool) -> void: active = value
+func set_speed(speed: float) -> void: pass

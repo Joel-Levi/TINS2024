@@ -1,8 +1,6 @@
-extends Node
+extends MiniGame
 
-var active = false
 var speed = 0
-var done = false
 var food1 = preload("res://scenes/food1.tscn")
 @onready var doneLabel = $DoneLabel
 @onready var audio = $bg
@@ -56,14 +54,9 @@ func next_table(offset):
 	else:
 		create_air()
 
-func _ready() -> void:
-	MessageBus.activate_game.connect(toggle_game)
-	MessageBus.speed_changed.connect(_on_driver_speed_changed)
-	
+func setup(level:LevelData) -> void:
+	tables = level.catering
 	table_positions = [l1,r1,l2,r2,l3,r3,l4,r4]
-	
-	var g = get_parent()
-	tables = g.get_level().catering
 	
 	for n in 3:
 		if tables[n][0]:
@@ -75,7 +68,7 @@ func _ready() -> void:
 			create_food()
 		else:
 			create_air()
-
+	
 func _process(delta: float) -> void:
 	if (bg.position.y + speed*1.5*delta  > 127):
 		bg.position.y = 0
@@ -153,16 +146,14 @@ func _process(delta: float) -> void:
 		index+=1
 
 
-func toggle_game(n):
-	active = n == MessageBus.GAMES.CATERING
+func set_active(a: bool) -> void:
+	active = a
 	if active: 
 		audio.play()
 		debug_label.add_theme_color_override("font_color", Color(1.0,0.0,0.0,1.0))
-
-		MessageBus.move_frame.emit(self.position)
 	else:
 		audio.stop()
 		debug_label.remove_theme_color_override("font_color")
 
-func _on_driver_speed_changed(newValue):
-	speed = newValue
+func set_speed(s: float) -> void:
+	speed = s
