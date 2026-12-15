@@ -20,7 +20,7 @@ func _ready():
 	add_child(timer)
 	timer.start()
 	
-	MessageBus.speed_changed.connect(func(s): speed = s)
+	MessageBus.speed_changed.connect(func(s: float)-> void: speed = s)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 		
 	for i in range(mountains.size() - 1, -1, -1):
 		var m = mountains[i]
-		m.position.x += (speed / 180.0)  * m.distance* m.direction
+		m.position.x += (speed / 3.0 * delta)  * m.distance* m.direction
 		if m.position.x > 100 or m.position.x < -100:
 			m.queue_free()
 			mountains.remove_at(i)

@@ -1,143 +1,24 @@
 extends Node2D
-var level1 = {
-	'level': 1,
-	'catering':[
-	[1,0],
-	[1,0],
-	[0,0],
-	[0,0],
-	[1,1],
-	[1,1],
-	[1,0],
-	[0,0],
-	[1,1],
-	[1,1],
-	[1,1],
-],
-	'target_speeds': [
-		[0, 0],
-		[10, 50],
-		[35, 90],
-		[60, 0],
-],
-	'tickets': [false,false,false,false,true,true]
-}
-var level2 = {
-	'level': 2,
-	'catering':[
-	[0,0],
-	[1,1],
-	[0,1],
-	[0,0],
-	[1,0],
-	[1,0],
-	[1,0],
-	[1,0],
-	[1,0],
-	[1,0],
-	[1,1],
-	[0,0],
-	[0,1],
-	[1,1],
-	[1,1],
-	[1,1],
-	[1,1],
-	[1,1],
-],
-	'target_speeds': [
-		[0, 0],
-		[10, 40],
-		[30, 80],
-		[50, 30],
-		[70, 100],
-		[80, 0],
-],
-	'tickets': [true,false,true,false,false,true,false]
-}
 
-var level3 = {
-	'level': 3,
-	'catering':[
-	[1,0],
-	[1,0],
-	[0,1],
-	[0,1],
-	[0,0],
-	[0,0],
-	[0,0],
-	[1,1],
-	[1,1],
-	[1,0],
-	[0,1],
-	[0,1],
-	[0,0],
-	[1,0],
-	[0,1],
-	[1,0],
-	[0,0],
-	[1,1],
-	[0,1],
-	[0,1],
-	[0,0],
-	[0,0],
-	[1,1],
-	[1,1],
-	[1,1],
-],
-	'target_speeds': [
-		[0, 0],
-		[10, 100],
-		[20, 10],
-		[35, 100],
-		[55, 0],
-		[70, 100],
-		[80, 50],
-		[90, 20],
-		[100, 0],
-],
-	'tickets': [true,false,false,true,false,false,true,true,false,false,true,false,false,true,false]
-}
+var game: PackedScene = preload("res://scenes/game.tscn")
 
-var game = preload("res://scenes/game.tscn")
-@onready var controls = $Control
+@onready var controls: Control = $Control
+@onready var button_box: VBoxContainer = $Control/VBoxContainer
 
-func enableControls():
-	controls.process_mode = Node.PROCESS_MODE_ALWAYS
+@export var levels: Array[LevelData] = []
 
-@onready var l1 = $"Control/VBoxContainer/Level 1/TextureRect"
-@onready var l2 = $"Control/VBoxContainer/Level 2/TextureRect"
-@onready var l3 = $"Control/VBoxContainer/Level 3/TextureRect"
+func _ready() -> void:
+	for l in levels:
+		var button := Button.new()
+		button.text = "LEVEL %d: %s" % [l.number, l.name]
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.pressed.connect(start_game.bind(l))
+		button_box.add_child(button)
+		
+	MessageBus.return_to_title.connect(func() -> void: controls.process_mode = Node.PROCESS_MODE_ALWAYS)
 
-func won(level):
-	if level == 1:
-		l1.show()
-	if level == 2:
-		l2.show()
-	if level == 3:
-		l3.show()
-
-func _on_level_1_pressed():
-	var g = game.instantiate()
-	g.level = level1.duplicate(true)
+func start_game(level: LevelData) -> void:
+	var g: Node = game.instantiate()
+	g.level = level.duplicate(true)
 	controls.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(g)
-	g.game_over.connect(enableControls)
-	g.won.connect(won)
-
-func _on_level_2_pressed():
-	var g = game.instantiate()
-	g.level = level2.duplicate(true)
-	controls.process_mode = Node.PROCESS_MODE_DISABLED
-	add_child(g)
-	g.game_over.connect(enableControls)
-	g.won.connect(won)
-	
-
-func _on_level_3_pressed():
-	var g = game.instantiate()
-	g.level = level3.duplicate(true)
-	controls.process_mode = Node.PROCESS_MODE_DISABLED
-	add_child(g)
-	g.game_over.connect(enableControls)
-	g.won.connect(won)
-	

@@ -80,8 +80,6 @@ func incorrect():
 
 func animateHand(delta):
 	if currentTicket == null:
-		done.visible = true
-		MessageBus.tickets_done.emit()
 		return
 		
 	if handDown:
@@ -96,6 +94,8 @@ func animateHand(delta):
 				tickets.pop_front()
 				if tickets.size() == 0:
 					currentTicket.queue_free()
+					done.visible = true
+					MessageBus.tickets_done.emit()
 					return
 				else:
 					currentTicket.set_label_text(generate_ticket_text(tickets[0]))
@@ -167,14 +167,17 @@ func generate_ticket_text(valid):
 		var type = rng.randi_range(1,2)
 		if type == 2:
 			var month = rng.randi_range(0,11)
-			while month == current_month:
+			while month == current_month - 1:
 				month = rng.randi_range(0,11)
 			
-			return months[month-1]
+			return months[month]
 			
 		if type == 1:
-			var date = str(rng.randi_range(1,31)) + '-' + str(rng.randi_range(0,11))
-			while date == current_date:
-				date = rng.randi_range(1,11)
+			var d = random_date()
+			while d == current_date:
+				d = random_date()
 			
-			return date
+			return d
+
+func random_date() -> String:
+	return "%d-%d" % [rng.randi_range(1,31), rng.randi_range(0,11)]

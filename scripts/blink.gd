@@ -1,8 +1,9 @@
 extends Sprite2D
+class_name Blinker
 
 @export var on_time: float = 0.5    # seconds the light stays on
 @export var off_time: float = 0.5   # seconds the light stays off
-@export var active = false
+@export var active: bool = false
 
 var _timer: float = 0.0
 var _is_on: bool = true
@@ -11,12 +12,12 @@ func _ready() -> void:
 	_is_on = false
 	hide()
 
-func start_blinking():
+func start_blinking() -> void:
 	active = true
 	_timer = 0.0
 	_is_on = true
 
-func stop_blinking():
+func stop_blinking() -> void:
 	active = false
 	hide()
 	

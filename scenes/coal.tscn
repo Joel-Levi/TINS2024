@@ -212,9 +212,6 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_al6nq")
 animation = &"left"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1688063858]
-zoom = Vector2(8, 8)
-
 [node name="Fire" type="AnimatedSprite2D" parent="." unique_id=306110081]
 position = Vector2(-34, 39)
 scale = Vector2(2, 2)

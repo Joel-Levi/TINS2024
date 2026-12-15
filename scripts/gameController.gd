@@ -38,10 +38,11 @@ func _on_driver_trip_done():
 		game_over_function('You did not do all the catering')
 		return
 		
-	won.emit(level.level)
+	MessageBus.won.emit(level.number)
 	game_over_function('YOU WIN')
 
 func game_over_function(reasonText):
+	get_tree().paused = true
 	reason.text = reasonText
 	game_over_rect.visible = true
 
@@ -53,8 +54,8 @@ func game_over_function(reasonText):
 func move_frame_to_pos(pos):
 	frame.position = pos
 
-signal game_over
 
 func _on_button_pressed():
-	game_over.emit()
+	get_tree().paused = false
+	MessageBus.return_to_title.emit()
 	queue_free()

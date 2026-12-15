@@ -19,19 +19,19 @@ color = Color(0.0862745, 0.121569, 0.105882, 1)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=194689643]
 position = Vector2(511, 512)
 
-[node name="Catering" parent="." unique_id=81499442 groups=["games"] instance=ExtResource("5_7eua5")]
+[node name="Catering" parent="." unique_id=81499442 instance=ExtResource("5_7eua5")]
 position = Vector2(256, 768)
 scale = Vector2(3.5, 3.5)
 
-[node name="Driver" parent="." unique_id=1673444303 groups=["games"] instance=ExtResource("1_tvsq8")]
+[node name="Driver" parent="." unique_id=1673444303 instance=ExtResource("1_tvsq8")]
 position = Vector2(256, 256)
 scale = Vector2(3.5, 3.5)
 
-[node name="Coal" parent="." unique_id=359153650 groups=["games"] instance=ExtResource("2_c7oq0")]
+[node name="Coal" parent="." unique_id=359153650 instance=ExtResource("2_c7oq0")]
 position = Vector2(768, 256)
 scale = Vector2(3.5, 3.5)
 
-[node name="Tickets" parent="." unique_id=1092189417 groups=["games"] instance=ExtResource("4_jpjt3")]
+[node name="Tickets" parent="." unique_id=1092189417 instance=ExtResource("4_jpjt3")]
 position = Vector2(768, 768)
 scale = Vector2(3.5, 3.5)
 
@@ -43,6 +43,7 @@ scale = Vector2(4, 4)
 texture = ExtResource("6_cxwil")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1539422324]
+process_mode = 3
 visible = false
 z_index = 5
 z_as_relative = false
@@ -77,5 +78,4 @@ offset_bottom = 949.0
 theme_override_font_sizes/font_size = 64
 text = "TITLE"
 
-[connection signal="trip_done" from="Driver" to="." method="_on_driver_trip_done"]
 [connection signal="pressed" from="ColorRect2/Button" to="." method="_on_button_pressed"]

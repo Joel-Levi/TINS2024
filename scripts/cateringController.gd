@@ -4,7 +4,6 @@ var active = false
 var speed = 0
 var done = false
 var food1 = preload("res://scenes/food1.tscn")
-var food2 = preload("res://scenes/food2.tscn")
 @onready var doneLabel = $DoneLabel
 @onready var audio = $bg
 @onready var debug_label = $CenterContainer/DebugLabel
@@ -18,7 +17,6 @@ var food2 = preload("res://scenes/food2.tscn")
 @onready var r2 = $Control/floor/r2
 @onready var r3 = $Control/floor/r3
 @onready var r4 = $Control/floor/r4
-@onready var foodSpawn = $Control/FoodSpawn
 @onready var interactionAudio = $Interaction
 @onready var trolleyAudio = $Trolley
 var table_positions = []
@@ -43,7 +41,6 @@ func create_air():
 	floor.add_child(air)
 	foods.append(air)
 	
-
 func next_table(offset):
 	if tables.size() == currentTable + 2:
 		done = true
@@ -59,7 +56,7 @@ func next_table(offset):
 	else:
 		create_air()
 
-func _ready():
+func _ready() -> void:
 	MessageBus.activate_game.connect(toggle_game)
 	MessageBus.speed_changed.connect(_on_driver_speed_changed)
 	
@@ -79,11 +76,11 @@ func _ready():
 		else:
 			create_air()
 
-func _process(delta):
-	if (bg.position.y + speed*0.025  > 127):
+func _process(delta: float) -> void:
+	if (bg.position.y + speed*1.5*delta  > 127):
 		bg.position.y = 0
 	else:
-		bg.position.y += speed*0.025
+		bg.position.y += speed*1.5*delta
 		
 	if doneLabel.visible == false && done:
 		doneLabel.visible = true
@@ -103,8 +100,6 @@ func _process(delta):
 				foods[3] = food
 			else:
 				foods[1] = food
-		else:
-			pass
 		
 	if Input.is_action_just_released("left") && !moving && active:
 		if tables[currentTable][0] == 0:
@@ -116,8 +111,6 @@ func _process(delta):
 				foods[2] = food
 			else:
 				foods[0] = food
-		else:
-			pass
 			
 	if Input.is_action_just_released("up") && !moving && active:
 		if tables[currentTable][0] == 1 && tables[currentTable][1] == 1:
@@ -126,11 +119,7 @@ func _process(delta):
 			trolleyAudio.play()
 			
 			
-		else:
-			pass
-	
 
-	
 	if moving:
 		floor_timer += delta*2
 		floor_timer = min(floor_timer, 1)
@@ -173,7 +162,7 @@ func toggle_game(n):
 		MessageBus.move_frame.emit(self.position)
 	else:
 		audio.stop()
-		debug_label.add_theme_color_override("font_color", Color(1.0,1.0,1.0,1.0))
+		debug_label.remove_theme_color_override("font_color")
 
 func _on_driver_speed_changed(newValue):
 	speed = newValue

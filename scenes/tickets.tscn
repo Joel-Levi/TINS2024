@@ -33,9 +33,6 @@ custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 texture = ExtResource("3_wd8xw")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=954184853]
-zoom = Vector2(8, 8)
-
 [node name="TicketContainer" type="Control" parent="." unique_id=514717827]
 custom_minimum_size = Vector2(128, 128)
 clip_contents = true
