@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func start_game(level: LevelData) -> void:
 	var g: Node = game.instantiate()
-	g.level = level.duplicate(true)
+	g.level = level
 	controls.process_mode = Node.PROCESS_MODE_DISABLED
 	g.return_to_title.connect(func() -> void: controls.process_mode = Node.PROCESS_MODE_ALWAYS)
 	add_child(g)

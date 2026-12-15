@@ -6,7 +6,8 @@ signal speed_changed(speed: float)
 @onready var train = $Train
 
 var current_speed: float = 0
-var target_speeds
+var target_speeds: Array[Vector2i]
+var next_step := 0
 
 var current_time = 0
 var current_target_speed: float = 0
@@ -27,8 +28,8 @@ var currently_warning := false
 
 func setup(level: LevelData) -> void:
 	target_speeds = level.target_speeds
-	current_target_speed = target_speeds[0][1]
-	target_speeds.pop_front()
+	current_target_speed = target_speeds[0].y
+	next_step = 1
 	target_label.text = "%d" % roundi(current_target_speed)
 
 func _process(delta: float) -> void:
@@ -41,11 +42,11 @@ func _process(delta: float) -> void:
 	
 	current_time += delta
 	
-	if target_speeds[0][0] < current_time:
-		current_target_speed = target_speeds[0][1]
-		target_speeds.pop_front()
+	if target_speeds[next_step].x < current_time:
+		current_target_speed = target_speeds[next_step].y
+		next_step += 1
 		target_label.text = "%d" % roundi(current_target_speed)
-		if target_speeds.size() == 0:
+		if next_step == target_speeds.size():
 			complete()
 	
 	var current_diff :=  (roundi(current_speed) - current_target_speed)

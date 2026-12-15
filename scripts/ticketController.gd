@@ -82,7 +82,7 @@ func animateHand(delta: float) -> void:
 			if changeTicket:
 				changeTicket = false
 				currentTicketIndex += 1
-				if currentTicketIndex == tickets.size() -1:
+				if currentTicketIndex == tickets.size():
 					currentTicket.queue_free()
 					doneMessage.visible = true
 					complete()

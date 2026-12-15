@@ -19,7 +19,7 @@ var food1 = preload("res://scenes/food1.tscn")
 @onready var trolleyAudio = $Trolley
 var table_positions = []
 
-var tables
+var tables: Array[Vector2i]
 
 var currentTable = 0
 
@@ -54,7 +54,7 @@ func next_table(offset):
 		create_air()
 
 func setup(level:LevelData) -> void:
-	tables = level.catering
+	tables = level.catering.duplicate()
 	table_positions = [l1,r1,l2,r2,l3,r3,l4,r4]
 	
 	for n in 3:
