@@ -14,11 +14,17 @@ signal return_to_title
 @onready var CateringIndicator: TextureButton = %CateringIndicator
 @onready var TicketsIndicator: TextureButton = %TicketsIndicator
 
+@onready var DriverContainer: GridContainer = %DriverContainer 
+@onready var CoalContainer: GridContainer = %CoalContainer
+@onready var CateringContainer: GridContainer = %CateringContainer
+@onready var TicketsContainer: GridContainer = %TicketsContainer
+
 const indicator_tex = preload("res://assets/indicator.png")
 const indicator_disabled_tex = preload("res://assets/grey_indicator.png")
 
 var games: Array[MiniGame] = []
-var indicators: Array[TextureButton]
+var indicators: Array[TextureButton] = []
+var containers: Array[GridContainer] = []
 var gameIndex: int = 0:
 	set(v):
 		games[gameIndex].set_active(false)
@@ -37,8 +43,11 @@ var gameIndex: int = 0:
 var level: LevelData
 
 func _ready() -> void:
+	get_viewport().size_changed.connect(on_screen_size_change)
+	
 	games = [ driver, coal, catering, tickets ]
 	indicators = [ DriverIndicator, CoalIndicator, CateringIndicator, TicketsIndicator ]
+	containers = [ DriverContainer, CoalContainer, CateringContainer, TicketsContainer ]
 	
 	for game: MiniGame in games:
 		game.setup(level)
@@ -53,20 +62,65 @@ func _ready() -> void:
 	gameIndex = 0
 	
 	InputManager.single_swipe.connect(_on_single_swipe)
+	InputManager.process_mode = Node.PROCESS_MODE_ALWAYS
+	on_screen_size_change()
 	
 func on_click_indicator(indicator: int) -> void:
 	print(indicator)
 	gameIndex = indicator
 
 	
-#func on_screen_size_change() -> void:
-	#var vp := get_viewport()
-	#var size := vp.get_visible_rect().size
-	#if size.x > size.y:
-	#	gameContainer.columns = 4
-	#else:
-	#	gameContainer.columns = 1
-	#
+func on_screen_size_change() -> void:
+	var vp := get_viewport()
+	var size := vp.get_visible_rect().size
+	if size.x > size.y:
+		switch_to_horizontal()
+	else:
+		switch_to_vertical()
+
+func switch_to_horizontal() -> void:
+	for c in containers:
+		c.columns = 2
+		c.size_flags_horizontal = Control.SIZE_FILL
+		
+	DriverContainer.size_flags_vertical = Control.SIZE_SHRINK_END
+	CoalContainer.size_flags_vertical = Control.SIZE_SHRINK_END
+	CateringContainer.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	TicketsContainer.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	
+	for i in [CateringIndicator, DriverIndicator]:
+		i.size_flags_vertical = Control.SIZE_SHRINK_CENTER | Control.SIZE_EXPAND
+		i.size_flags_horizontal = Control.SIZE_SHRINK_END | Control.SIZE_EXPAND
+		
+	for i in [CoalIndicator, TicketsIndicator]:
+		i.size_flags_vertical = Control.SIZE_SHRINK_CENTER | Control.SIZE_EXPAND
+		i.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN | Control.SIZE_EXPAND
+	
+	CoalContainer.move_child(coal.get_parent(), 0)
+	CateringContainer.move_child(CateringIndicator, 0)
+	
+	gameContainer.add_theme_constant_override("h_separation", 12)
+	gameContainer.add_theme_constant_override("v_separation", 12)
+		
+func switch_to_vertical() -> void:
+	for c in containers:
+		c.columns = 1
+		c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		c.size_flags_vertical =  Control.SIZE_FILL
+	
+	for i in [CoalIndicator, DriverIndicator]:
+		i.size_flags_horizontal = Control.SIZE_SHRINK_CENTER | Control.SIZE_EXPAND
+		i.size_flags_vertical = Control.SIZE_SHRINK_END | Control.SIZE_EXPAND
+		
+	for i in [CateringIndicator, TicketsIndicator]:
+		i.size_flags_horizontal = Control.SIZE_SHRINK_CENTER | Control.SIZE_EXPAND
+		i.size_flags_vertical = Control.SIZE_SHRINK_BEGIN | Control.SIZE_EXPAND
+		
+	CateringContainer.move_child(catering.get_parent(), 0)
+	CoalContainer.move_child(CoalIndicator, 0)
+	
+	gameContainer.add_theme_constant_override("h_separation", 0)
+	gameContainer.add_theme_constant_override("v_separation", 12)
 
 func on_speed_change(speed:float) -> void:
 	for game: MiniGame in games:

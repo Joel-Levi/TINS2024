@@ -17,6 +17,16 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("3_05cfm")
 
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=706577484]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
 [node name="Background" type="ColorRect" parent="." unique_id=1170851805]
 layout_mode = 1
 anchors_preset = 15
@@ -27,138 +37,150 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.0862745, 0.121569, 0.105882, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=706577484]
-layout_mode = 0
-offset_right = 800.0
-offset_bottom = 450.0
+[node name="GameContainer" type="GridContainer" parent="." unique_id=479035460]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+mouse_filter = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="GameContainer" unique_id=2011539476]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="GameContainer" type="GridContainer" parent="CenterContainer" unique_id=479035460]
+[node name="DriverContainer" type="GridContainer" parent="GameContainer/MarginContainer" unique_id=203274762]
 unique_name_in_owner = true
 layout_mode = 2
-offset_transform_enabled = true
+size_flags_horizontal = 4
 mouse_filter = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
-columns = 2
+accessibility_region = true
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/GameContainer" unique_id=2011539476]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="DriverContainer" type="GridContainer" parent="CenterContainer/GameContainer/MarginContainer" unique_id=1767570739]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/v_separation = 0
-columns = 2
-
-[node name="DriverIndicator" type="TextureButton" parent="CenterContainer/GameContainer/MarginContainer/DriverContainer" unique_id=1243276497]
+[node name="DriverIndicator" type="TextureButton" parent="GameContainer/MarginContainer/DriverContainer" unique_id=1243276497]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 6
-size_flags_vertical = 6
+size_flags_vertical = 10
 offset_transform_enabled = true
 focus_mode = 0
 texture_normal = ExtResource("6_u5sy4")
-stretch_mode = 3
+stretch_mode = 5
 
-[node name="Control" type="Control" parent="CenterContainer/GameContainer/MarginContainer/DriverContainer" unique_id=423068984]
-custom_minimum_size = Vector2(128, 128)
+[node name="Control" type="Control" parent="GameContainer/MarginContainer/DriverContainer" unique_id=423068984]
+custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Driver" parent="CenterContainer/GameContainer/MarginContainer/DriverContainer/Control" unique_id=469140150 instance=ExtResource("1_tvsq8")]
+[node name="Driver" parent="GameContainer/MarginContainer/DriverContainer/Control" unique_id=469140150 instance=ExtResource("1_tvsq8")]
 unique_name_in_owner = true
-position = Vector2(64, 64)
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
 
-[node name="MarginContainer2" type="MarginContainer" parent="CenterContainer/GameContainer" unique_id=1404542365]
+[node name="MarginContainer2" type="MarginContainer" parent="GameContainer" unique_id=1404542365]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="CoalContainer" type="GridContainer" parent="CenterContainer/GameContainer/MarginContainer2" unique_id=1703358234]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/v_separation = 0
-columns = 2
-
-[node name="Control" type="Control" parent="CenterContainer/GameContainer/MarginContainer2/CoalContainer" unique_id=387383111]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Coal" parent="CenterContainer/GameContainer/MarginContainer2/CoalContainer/Control" unique_id=359153650 instance=ExtResource("2_c7oq0")]
+[node name="CoalContainer" type="GridContainer" parent="GameContainer/MarginContainer2" unique_id=1406229803]
 unique_name_in_owner = true
-position = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
 
-[node name="CoalIndicator" type="TextureButton" parent="CenterContainer/GameContainer/MarginContainer2/CoalContainer" unique_id=1796570711]
+[node name="CoalIndicator" type="TextureButton" parent="GameContainer/MarginContainer2/CoalContainer" unique_id=1796570711]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 6
-size_flags_vertical = 6
+size_flags_vertical = 10
 focus_mode = 0
 texture_normal = ExtResource("6_u5sy4")
-stretch_mode = 3
+stretch_mode = 5
 
-[node name="MarginContainer4" type="MarginContainer" parent="CenterContainer/GameContainer" unique_id=1022303117]
+[node name="Control" type="Control" parent="GameContainer/MarginContainer2/CoalContainer" unique_id=387383111]
+custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="CateringContainer" type="GridContainer" parent="CenterContainer/GameContainer/MarginContainer4" unique_id=857351995]
+[node name="Coal" parent="GameContainer/MarginContainer2/CoalContainer/Control" unique_id=359153650 instance=ExtResource("2_c7oq0")]
+unique_name_in_owner = true
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+
+[node name="MarginContainer4" type="MarginContainer" parent="GameContainer" unique_id=1022303117]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="CateringContainer" type="GridContainer" parent="GameContainer/MarginContainer4" unique_id=1940651060]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="GameContainer/MarginContainer4/CateringContainer" unique_id=1122136653]
+custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/v_separation = 0
-columns = 2
 
-[node name="CateringIndicator" type="TextureButton" parent="CenterContainer/GameContainer/MarginContainer4/CateringContainer" unique_id=4454026]
+[node name="Catering" parent="GameContainer/MarginContainer4/CateringContainer/Control" unique_id=81499442 instance=ExtResource("5_7eua5")]
+unique_name_in_owner = true
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+
+[node name="CateringIndicator" type="TextureButton" parent="GameContainer/MarginContainer4/CateringContainer" unique_id=4454026]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 6
-size_flags_vertical = 6
+size_flags_vertical = 2
 focus_mode = 0
 texture_normal = ExtResource("6_u5sy4")
-stretch_mode = 3
+stretch_mode = 5
 
-[node name="Control" type="Control" parent="CenterContainer/GameContainer/MarginContainer4/CateringContainer" unique_id=1122136653]
-custom_minimum_size = Vector2(128, 128)
+[node name="MarginContainer3" type="MarginContainer" parent="GameContainer" unique_id=1494875389]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="Catering" parent="CenterContainer/GameContainer/MarginContainer4/CateringContainer/Control" unique_id=81499442 instance=ExtResource("5_7eua5")]
+[node name="TicketsContainer" type="GridContainer" parent="GameContainer/MarginContainer3" unique_id=635186886]
 unique_name_in_owner = true
-position = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
 
-[node name="MarginContainer3" type="MarginContainer" parent="CenterContainer/GameContainer" unique_id=1494875389]
+[node name="Control" type="Control" parent="GameContainer/MarginContainer3/TicketsContainer" unique_id=895089177]
+custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TicketsContainer" type="GridContainer" parent="CenterContainer/GameContainer/MarginContainer3" unique_id=1873372455]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/v_separation = 0
-columns = 2
-
-[node name="Control" type="Control" parent="CenterContainer/GameContainer/MarginContainer3/TicketsContainer" unique_id=895089177]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Tickets" parent="CenterContainer/GameContainer/MarginContainer3/TicketsContainer/Control" unique_id=1092189417 instance=ExtResource("4_jpjt3")]
+[node name="Tickets" parent="GameContainer/MarginContainer3/TicketsContainer/Control" unique_id=1092189417 instance=ExtResource("4_jpjt3")]
 unique_name_in_owner = true
-position = Vector2(64, 64)
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
 
-[node name="TicketsIndicator" type="TextureButton" parent="CenterContainer/GameContainer/MarginContainer3/TicketsContainer" unique_id=1860747793]
+[node name="TicketsIndicator" type="TextureButton" parent="GameContainer/MarginContainer3/TicketsContainer" unique_id=1860747793]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 6
-size_flags_vertical = 6
+size_flags_vertical = 2
 focus_mode = 0
 texture_normal = ExtResource("6_u5sy4")
-stretch_mode = 3
+stretch_mode = 5
 
 [node name="GameOver" type="ColorRect" parent="." unique_id=1539422324]
 process_mode = 3
