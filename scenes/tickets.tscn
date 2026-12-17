@@ -76,6 +76,7 @@ offset_left = 36.0
 offset_top = 44.0
 offset_right = 76.0
 offset_bottom = 66.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 text = "BON"
 
 [node name="Non2" type="Label" parent="." unique_id=2112960941]
@@ -83,6 +84,7 @@ offset_left = -60.0
 offset_top = 44.0
 offset_right = -18.0
 offset_bottom = 66.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 text = "NON "
 
 [node name="date" type="Label" parent="." unique_id=595079346]
