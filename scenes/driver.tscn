@@ -26,16 +26,19 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="TextureRect2" type="TextureRect" parent="CenterContainer" unique_id=1026073518]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("2_fvcxc")
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=1835877722]
 z_index = 2
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("2_agxd4")
 
 [node name="DebugLabel" type="Label" parent="." unique_id=1117700068]
@@ -86,6 +89,7 @@ offset_left = -64.0
 offset_top = -64.0
 offset_right = 64.0
 offset_bottom = 64.0
+mouse_filter = 2
 
 [node name="mountains" type="Node2D" parent="Control" unique_id=2115527528]
 z_index = 1

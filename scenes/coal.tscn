@@ -162,6 +162,7 @@ offset_right = 64.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Clouds" type="Node2D" parent="Control" unique_id=601001284]
 position = Vector2(64, 64)
@@ -200,10 +201,12 @@ offset_right = 64.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=597150731]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("2_8xx7w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=899505539]

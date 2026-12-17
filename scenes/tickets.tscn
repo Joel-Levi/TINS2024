@@ -22,15 +22,18 @@ offset_right = 64.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureRect2" type="TextureRect" parent="CenterContainer" unique_id=1863160096]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("2_6m6p4")
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=1314492712]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("3_wd8xw")
 
 [node name="TicketContainer" type="Control" parent="." unique_id=514717827]
@@ -48,6 +51,7 @@ offset_right = 64.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Done" type="Label" parent="." unique_id=969542413]
 visible = false

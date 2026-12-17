@@ -26,6 +26,7 @@ driver/output_latency.web=100
 [autoload]
 
 MessageBus="*uid://btx6w6578uncq"
+InputManager="*uid://cxsp1q505j0e0"
 
 [debug]
 
@@ -38,6 +39,7 @@ window/size/viewport_height=450
 window/size/window_width_override=960
 window/size/window_height_override=960
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [gui]
 
@@ -131,6 +133,11 @@ up={
 "script": null
 )]
 }
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=false
 
 [rendering]
 

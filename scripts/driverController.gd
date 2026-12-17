@@ -26,6 +26,19 @@ var handle_speed = 30
 @onready var mountains: Mountains = $Control/mountains
 var currently_warning := false
 
+var drag_offset: float = 0
+
+func _ready() -> void:
+	InputManager.single_drag.connect(_on_single_drag)
+	InputManager.single_touch.connect(_on_single_touch)
+
+func _on_single_drag(event: InputEventSingleScreenDrag) -> void:
+	if active:
+		drag_offset += event.relative.x
+
+func _on_single_touch(_event: InputEventSingleScreenTouch) -> void:
+	drag_offset = 0.0  # reset on press and release
+
 func setup(level: LevelData) -> void:
 	target_speeds = level.target_speeds
 	current_target_speed = target_speeds[0].y
@@ -72,7 +85,8 @@ func _process(delta: float) -> void:
 	if !active: 
 		return
 		
-	speed_mod = Input.get_axis("left", "right")
+	var drag_axis := clampf(drag_offset / 40.0, -1, 1)
+	speed_mod = clampf(Input.get_axis("left", "right") + drag_axis, -1, 1)
 	current_speed = clampf(current_speed + (handle_speed * delta) * speed_mod, 0, 100)
 	speed_changed.emit(current_speed)
 	mountains.set_speed(current_speed)

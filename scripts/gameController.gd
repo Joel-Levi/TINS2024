@@ -3,55 +3,93 @@ extends Node
 signal won
 signal return_to_title
 
-@onready var gameContainer: GridContainer = $CenterContainer/GridContainer
+@onready var gameContainer: GridContainer = %GameContainer
 @onready var driver: Driver = %Driver
 @onready var catering: MiniGame = %Catering
 @onready var coal: MiniGame = %Coal
 @onready var tickets: MiniGame = %Tickets
 
+@onready var DriverIndicator: TextureButton = %DriverIndicator
+@onready var CoalIndicator: TextureButton = %CoalIndicator
+@onready var CateringIndicator: TextureButton = %CateringIndicator
+@onready var TicketsIndicator: TextureButton = %TicketsIndicator
+
+const indicator_tex = preload("res://assets/indicator.png")
+const indicator_disabled_tex = preload("res://assets/grey_indicator.png")
+
 var games: Array[MiniGame] = []
-var gameIndex: int = 0
+var indicators: Array[TextureButton]
+var gameIndex: int = 0:
+	set(v):
+		games[gameIndex].set_active(false)
+		
+		if v >= games.size():
+			gameIndex = 0
+		else:
+			gameIndex = v
+		
+		var currentGame := games[gameIndex]
+		currentGame.set_active(true)
+		
+		for i in indicators.size():
+			indicators[i].texture_normal = indicator_tex if i == gameIndex else indicator_disabled_tex
+
 var level: LevelData
 
 func _ready() -> void:
-	get_viewport().size_changed.connect(on_screen_size_change)
-	
 	games = [ driver, coal, catering, tickets ]
+	indicators = [ DriverIndicator, CoalIndicator, CateringIndicator, TicketsIndicator ]
 	
 	for game: MiniGame in games:
 		game.setup(level)
 		game.failed.connect(game_over_function)
+		
+	for i in indicators.size():
+		indicators[i].pressed.connect(on_click_indicator.bind(i))
 	
 	driver.completed.connect(_on_driver_trip_done)
 	driver.speed_changed.connect(on_speed_change)
 	driver.set_active(true)
+	gameIndex = 0
 	
+	InputManager.single_swipe.connect(_on_single_swipe)
 	
-func on_screen_size_change() -> void:
-	var vp := get_viewport()
-	var size := vp.get_visible_rect().size
-	if size.x > size.y:
-		gameContainer.columns = 4
-	else:
-		gameContainer.columns = 1
+func on_click_indicator(indicator: int) -> void:
+	print(indicator)
+	gameIndex = indicator
+
 	
+#func on_screen_size_change() -> void:
+	#var vp := get_viewport()
+	#var size := vp.get_visible_rect().size
+	#if size.x > size.y:
+	#	gameContainer.columns = 4
+	#else:
+	#	gameContainer.columns = 1
+	#
 
 func on_speed_change(speed:float) -> void:
 	for game: MiniGame in games:
 		if game != driver:
 			game.set_speed(speed)
 
+func _on_single_swipe(event: InputEventSingleScreenSwipe) -> void:
+	var swipe := event.relative
+
+	if absf(swipe.x) > absf(swipe.y):
+		if gameIndex != 0:
+			trigger_action("right" if swipe.x > 0 else "left")
+	elif swipe.y < 0:
+		trigger_action("up")
+
+func trigger_action(action: StringName) -> void:
+	Input.action_press(action)
+	await get_tree().process_frame
+	Input.action_release(action)
+
 func _process(_delta: float) -> void:
-	frame.position = games[gameIndex].global_position
 	if Input.is_action_just_pressed("switch"):
-		games[gameIndex].set_active(false)
-		
 		gameIndex+=1
-		if gameIndex >= games.size():
-			gameIndex = 0
-			
-		var currentGame := games[gameIndex]
-		currentGame.set_active(true)
 
 func _on_driver_trip_done() -> void:
 	if !tickets.done: 
@@ -72,7 +110,6 @@ func game_over_function(reasonText: String) ->void:
 @onready var reason = $GameOver/VBoxContainer/REASON
 @onready var game_over_rect = $GameOver
 
-@onready var frame = $Frame
 
 func _on_button_pressed() -> void:
 	get_tree().paused = false
