@@ -41,11 +41,11 @@ var gameIndex: int = 0:
 			indicators[i].texture_normal = indicator_tex if i == gameIndex else indicator_disabled_tex
 
 var level: LevelData
-@onready var progressIndicator = $BoxContainer/AnimatedSprite2D
-@onready var progressBar = $BoxContainer/ProgressBar
+@onready var progressIndicator = %BoxContainer/AnimatedSprite2D
+@onready var progressBar = %BoxContainer/ProgressBar
 func _ready() -> void:
-	get_viewport().size_changed.connect(on_screen_size_change)
-	
+	#get_viewport().size_changed.connect(on_screen_size_change)
+#	
 	games = [ driver, coal, catering, tickets ]
 	indicators = [ DriverIndicator, CoalIndicator, CateringIndicator, TicketsIndicator ]
 	containers = [ DriverContainer, CoalContainer, CateringContainer, TicketsContainer ]
@@ -64,20 +64,20 @@ func _ready() -> void:
 	
 	InputManager.single_swipe.connect(_on_single_swipe)
 	InputManager.process_mode = Node.PROCESS_MODE_ALWAYS
-	on_screen_size_change()
+	#on_screen_size_change()
 	
 func on_click_indicator(indicator: int) -> void:
 	print(indicator)
 	gameIndex = indicator
 
 	
-func on_screen_size_change() -> void:
-	var vp := get_viewport()
-	var size := vp.get_visible_rect().size
-	if size.x > size.y:
-		switch_to_horizontal()
-	else:
-		switch_to_vertical()
+#func on_screen_size_change() -> void:
+	#var vp := get_viewport()
+	#var size := vp.get_visible_rect().size
+	#if size.x > size.y:
+	#	switch_to_horizontal()
+	#else:
+	#	switch_to_vertical()
 
 func switch_to_horizontal() -> void:
 	for c in containers:
@@ -148,10 +148,16 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch"):
 		gameIndex+=1
 		
+	var progress := driver.get_progress()
 	var width := get_viewport().get_visible_rect().size.x
-	var x := remap(driver.get_progress(), 0.0, 100.0, 0.0, width)
-	progressIndicator.position.x = x
-	progressBar.value = driver.get_progress()
+	progressIndicator.position.x = remap(progress, 0.0, 100.0, 0.0, width)
+	progressBar.value = progress
+
+	if driver.current_speed > 0.0 && !driver.done:
+		progressIndicator.play()
+		progressIndicator.speed_scale = driver.current_speed / 50.0
+	else:
+		progressIndicator.pause()
 	
 
 func _on_driver_trip_done() -> void:

@@ -12,6 +12,9 @@ var next_step := 0
 var current_time = 0
 var current_target_speed: float = 0
 
+var distance := 0.0
+var expected_distance := 0.0
+
 var invalid_timer = 0
 var invalid_timer_limit = 8
 var safe_range = 5
@@ -45,6 +48,12 @@ func setup(level: LevelData) -> void:
 	next_step = 1
 	target_label.text = "%d" % roundi(current_target_speed)
 
+	# Each target speed holds until the next entry's timestamp; the last entry only marks the end.
+	expected_distance = 0.0
+	for i in target_speeds.size() - 1:
+		var duration := target_speeds[i + 1].x - target_speeds[i].x
+		expected_distance += target_speeds[i].y * duration
+
 func _process(delta: float) -> void:
 	if done:
 		return
@@ -54,14 +63,21 @@ func _process(delta: float) -> void:
 	shaft.rotation = remap(current_speed, 0, 100, -.75, .75)
 	
 	current_time += delta
-	
-	if target_speeds[next_step].x < current_time:
+	# Before the `active` check, so the train keeps moving while another minigame is focused.
+	distance += current_speed * delta
+
+	# The trip ends on arrival, not on the clock.
+	if distance >= expected_distance:
+		complete()
+		return
+
+	# The last entry only marks the scheduled end, so never switch to its speed:
+	# a late train keeps the last real target until it arrives.
+	if next_step < target_speeds.size() - 1 && target_speeds[next_step].x < current_time:
 		current_target_speed = target_speeds[next_step].y
 		next_step += 1
 		target_label.text = "%d" % roundi(current_target_speed)
-		if next_step == target_speeds.size():
-			complete()
-	
+
 	var current_diff :=  (roundi(current_speed) - current_target_speed)
 	
 	if current_diff > safe_range || current_diff < safe_range*-1:
@@ -101,9 +117,6 @@ func _process(delta: float) -> void:
 func get_progress() -> float:
 	if done:
 		return 100.0
-	if target_speeds.is_empty():
+	if expected_distance <= 0.0:
 		return 0.0
-	var total_time := float(target_speeds[-1].x)
-	if total_time <= 0.0:
-		return 100.0
-	return clampf(current_time / total_time * 100.0, 0.0, 100.0)
+	return clampf(distance / expected_distance * 100.0, 0.0, 100.0)
