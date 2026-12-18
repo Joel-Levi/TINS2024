@@ -59,6 +59,9 @@ func correct() -> void:
 @onready var lives_label: Label = $lives
 
 func incorrect() -> void:
+	if currentTicket:
+		currentTicket.shake()
+		print('shaking')
 	zut.play()
 	lives -= 1
 

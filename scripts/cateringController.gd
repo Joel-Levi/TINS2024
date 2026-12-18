@@ -18,7 +18,7 @@ var food1 = preload("res://scenes/food1.tscn")
 @onready var interactionAudio = $Interaction
 @onready var trolleyAudio = $Trolley
 var table_positions = []
-
+@onready var trolley = $Control/Trolley
 var tables: Array[Vector2i]
 
 var currentTable = 0
@@ -39,6 +39,12 @@ func create_air():
 	floor.add_child(air)
 	foods.append(air)
 	
+func shake(duration := 0.3, strength := 1.0):
+	var tw := create_tween()
+	for i in 6:
+			tw.tween_property(trolley, "offset", Vector2(randf_range(-strength, strength), randf_range(-strength, strength)), duration / 6)
+	tw.tween_property(trolley, "offset", Vector2.ZERO, duration / 6)
+
 func next_table(offset):
 	if tables.size() == currentTable + 2:
 		complete()
@@ -92,6 +98,8 @@ func _process(delta: float) -> void:
 				foods[3] = food
 			else:
 				foods[1] = food
+		else:
+			shake()
 		
 	if Input.is_action_just_released("left") && !moving && active:
 		if tables[currentTable][0] == 0:
@@ -103,12 +111,16 @@ func _process(delta: float) -> void:
 				foods[2] = food
 			else:
 				foods[0] = food
+		else:
+			shake()
 			
 	if Input.is_action_just_released("up") && !moving && active:
 		if tables[currentTable][0] == 1 && tables[currentTable][1] == 1:
 			moving = true
 			currentTable+=1
 			trolleyAudio.play()
+		else:
+			shake()
 			
 			
 

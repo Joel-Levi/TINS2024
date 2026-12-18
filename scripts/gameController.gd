@@ -41,7 +41,8 @@ var gameIndex: int = 0:
 			indicators[i].texture_normal = indicator_tex if i == gameIndex else indicator_disabled_tex
 
 var level: LevelData
-
+@onready var progressIndicator = $BoxContainer/AnimatedSprite2D
+@onready var progressBar = $BoxContainer/ProgressBar
 func _ready() -> void:
 	get_viewport().size_changed.connect(on_screen_size_change)
 	
@@ -126,6 +127,8 @@ func on_speed_change(speed:float) -> void:
 	for game: MiniGame in games:
 		if game != driver:
 			game.set_speed(speed)
+			
+	progressIndicator.speed_scale = speed / 100
 
 func _on_single_swipe(event: InputEventSingleScreenSwipe) -> void:
 	var swipe := event.relative
@@ -144,6 +147,12 @@ func trigger_action(action: StringName) -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch"):
 		gameIndex+=1
+		
+	var width := get_viewport().get_visible_rect().size.x
+	var x := remap(driver.get_progress(), 0.0, 100.0, 0.0, width)
+	progressIndicator.position.x = x
+	progressBar.value = driver.get_progress()
+	
 
 func _on_driver_trip_done() -> void:
 	if !tickets.done: 

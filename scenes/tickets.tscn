@@ -92,6 +92,7 @@ offset_left = -61.0
 offset_top = 35.0
 offset_right = 64.0
 offset_bottom = 57.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 text = "1-4"
 horizontal_alignment = 1
 
@@ -101,6 +102,7 @@ offset_top = 45.0
 offset_right = 21.0
 offset_bottom = 67.0
 theme_override_colors/font_color = Color(0.8, 0.38431373, 0.2901961, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 1
 
 [node name="Zut" type="AudioStreamPlayer" parent="." unique_id=5701145]

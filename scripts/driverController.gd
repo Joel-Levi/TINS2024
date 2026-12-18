@@ -97,3 +97,13 @@ func _process(delta: float) -> void:
 		train.play()
 		
 	train.pitch_scale = remap(current_speed,0.0,100.0,1.0,2.0)
+	
+func get_progress() -> float:
+	if done:
+		return 100.0
+	if target_speeds.is_empty():
+		return 0.0
+	var total_time := float(target_speeds[-1].x)
+	if total_time <= 0.0:
+		return 100.0
+	return clampf(current_time / total_time * 100.0, 0.0, 100.0)

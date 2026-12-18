@@ -3,6 +3,10 @@
 [ext_resource type="StyleBox" uid="uid://ciy6i1w6n7h88" path="res://theme/button.tres" id="1_cjfk0"]
 [ext_resource type="StyleBox" uid="uid://dh7w1on2yj557" path="res://theme/button_hover.tres" id="2_vj6dk"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0tnpc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gee14"]
+
 [resource]
 Button/colors/font_color = Color(0.9372549, 0.92156863, 0.81960785, 1)
 Button/colors/font_focus_color = Color(0.9372549, 0.92156863, 0.81960785, 1)
@@ -13,3 +17,6 @@ Button/styles/hover = ExtResource("2_vj6dk")
 Button/styles/normal = ExtResource("1_cjfk0")
 Button/styles/pressed = ExtResource("1_cjfk0")
 Label/colors/font_color = Color(0.9529412, 0.9372549, 0.8, 1)
+ProgressBar/colors/font_color = Color(0.18039216, 0.28235295, 0.27450982, 1)
+ProgressBar/styles/background = SubResource("StyleBoxEmpty_0tnpc")
+ProgressBar/styles/fill = SubResource("StyleBoxEmpty_gee14")
